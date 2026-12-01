@@ -138,32 +138,7 @@
 
 
   /* ======== Campaña de juguetes 2026 ======== */
-  var FIN = new Date('2026-12-24T23:59:59-05:00').getTime();   // hora de Colombia
   var camp = $('#campana');
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  function ponerNum(id, val) {
-    var el = $(id); if (!el) return;
-    if (el.textContent !== val) { el.textContent = val; el.classList.remove('tic'); void el.offsetWidth; el.classList.add('tic'); }
-  }
-  function tictac() {
-    var ms = FIN - Date.now();
-    if (ms <= 0) {
-      camp.classList.add('terminada');
-      var g = $('#camp-gracias'); if (g) g.hidden = false;
-      var av = $('#aviso'); if (av) av.style.display = 'none';
-      var nc = $('.nav-camp'); if (nc) nc.style.display = 'none';
-      var gt = $('#cd-d'); if (gt) { ['#cd-d', '#cd-h', '#cd-m', '#cd-s'].forEach(function (i) { $(i).textContent = '00'; }); }
-      return false;
-    }
-    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
-    ponerNum('#cd-d', pad(d)); ponerNum('#cd-h', pad(hh)); ponerNum('#cd-m', pad(mm)); ponerNum('#cd-s', pad(ss));
-    var n = $('#aviso-n');
-    if (n) n.textContent = d > 1 ? 'Faltan ' + d + ' días para donar' : (d === 1 ? 'Falta 1 día para donar' : '¡Último día para donar!');
-    return true;
-  }
-  if (camp && tictac()) {
-    var timer = setInterval(function () { if (!tictac()) clearInterval(timer); }, 1000);
-  }
 
   /* Luces navideñas */
   var luces = $('#luces');
@@ -227,7 +202,7 @@
   var cb = $('#compartir');
   if (cb) cb.addEventListener('click', function () {
     var url = location.href.split('#')[0] + '#campana';
-    var txt = '🎁 Campaña Juguetes 2026 · Fundación Buscando Su Presencia. Ayúdanos a llevar alegría, amor y esperanza a los niños esta Navidad. Puedes donar hasta el 24 de diciembre:';
+    var txt = '🎁 Campaña Juguetes 2026 · Fundación Buscando Su Presencia. Ayúdanos a llevar alegría, amor y esperanza a los niños esta Navidad. Dona ya:';
     if (navigator.share) { navigator.share({ title: 'Campaña Juguetes 2026', text: txt, url: url }).catch(function () {}); }
     else { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener'); }
   });
